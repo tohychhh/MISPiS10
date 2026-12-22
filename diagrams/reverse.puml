@@ -1,0 +1,95 @@
+@startuml
+hide empty members
+class AdministrativeEmployee {
+  AdministrativeEmployee(int, String, String)
+  String info()
+}
+Employee <|-- AdministrativeEmployee
+class Course {
+  int id
+  String name
+  double weeklyHours
+  Course(int, String, double)
+  String info()
+}
+abstract class Employee {
+  int ssNo
+  String name
+  String email
+  Employee(int, String, String)
+  String info()
+}
+class Faculty {
+  String name
+  Employee dean
+  List<Institute> institutes
+  Faculty(String, Employee, Institute)
+}
+class Institute {
+  String name
+  String address
+  Institute(String, String)
+}
+class Lecturer {
+  List<Course> courses
+  Lecturer(int, String, String, String, Institute, Course)
+  void teach(Course)
+  String info()
+}
+ResearchAssociate <|-- Lecturer
+class Main {
+  static University sample()
+  static int read(Scanner, String)
+  static void structure(University)
+  static void projects(University)
+  static void main(String[])
+}
+class Participation {
+  ResearchAssociate researcher
+  int hours
+  Participation(ResearchAssociate, int)
+}
+class Project {
+  String name
+  LocalDate start
+  LocalDate end
+  List<Participation> members
+  Project(String, LocalDate, LocalDate, ResearchAssociate, int)
+  void addMember(ResearchAssociate, int)
+  String info()
+}
+class ResearchAssociate {
+  String fieldOfStudy
+  List<Institute> institutes
+  ResearchAssociate(int, String, String, String, Institute)
+  void attach(Institute)
+  String info()
+}
+Employee <|-- ResearchAssociate
+class University {
+  String name
+  List<Faculty> faculties
+  List<Employee> employees
+  List<Project> projects
+  List<Course> courses
+  University(String)
+  int employeeCount()
+  void register(Employee)
+  void addCourse(Course)
+  Employee findEmployee(int)
+  void enroll(int, int, int)
+  void assignCourse(int, int)
+}
+Main ..> University
+University "1" *-- "1..*" Faculty
+University "1" o-- "1..*" Employee
+University "1" o-- "0..*" Course
+University "1" o-- "0..*" Project
+Faculty "1" *-- "1..*" Institute
+Faculty "0..1" --> "1" Employee : dean
+ResearchAssociate "1..*" -- "1..*" Institute
+Project "1" *-- "1..*" Participation
+Participation "0..*" --> "1" ResearchAssociate
+Lecturer "1..*" -- "1..*" Course
+
+@enduml

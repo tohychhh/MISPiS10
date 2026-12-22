@@ -1,0 +1,11 @@
+Main ..> University
+University "1" *-- "1..*" Faculty
+University "1" o-- "1..*" Employee
+University "1" o-- "0..*" Course
+University "1" o-- "0..*" Project
+Faculty "1" *-- "1..*" Institute
+Faculty "0..1" --> "1" Employee : dean
+ResearchAssociate "1..*" -- "1..*" Institute
+Project "1" *-- "1..*" Participation
+Participation "0..*" --> "1" ResearchAssociate
+Lecturer "1..*" -- "1..*" Course
